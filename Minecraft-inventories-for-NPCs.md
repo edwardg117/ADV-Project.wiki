@@ -1,0 +1,2 @@
+Related Files
+`inventory.js`
