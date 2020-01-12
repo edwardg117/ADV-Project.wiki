@@ -112,8 +112,9 @@ Only edit if you want this door to have a key to unlock it.
 
 Options:
 ```
-1 = item with NBT
-2 = scoreboard objective
+0 = No key
+1 = Item with NBT
+2 = Scoreboard objective
 ```
 
 ### keyName
