@@ -34,16 +34,16 @@ Planned features:
 Open the scripting window with the Scripter tool.
 
 Ensure the language is ECMAScript and enabled is set to Yes.
-
+![](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Step%201_1.png)
 Click the + button to load a new tab.
 
 ### Step 2
 Click the load scripts button from the menu on the right
-
+![](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Step%202_1.png)
 Select npcdialog.js and press the > to load it
-
+![](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Step%202_2.png)
 Do this for rundelay.js and the dialog of your choice. In this case I have chosen the example dialog.
-
+![](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Step%202_3.png)
 Done!
 
 ## Usage
@@ -59,3 +59,4 @@ function interact(event)
 ```
 
 startingList is the key to the dialog response list stored in the dialog file loaded into the NPC.
+![](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Usage%201.png)
