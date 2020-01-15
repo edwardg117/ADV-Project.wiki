@@ -4,6 +4,9 @@ Related Files:
 2. NPCDialog.js
 3. Companion.js
 ```
+Required Dependencies:
+1. Run Delay by Ronan https://pastebin.com/YVqHYiAi
+2. NPCDialog.js
 
 ## About
 Companion Hiring/Firing is done through dialog and requires a companion dialog. An example companion dialog is included in the dialogs folder.
