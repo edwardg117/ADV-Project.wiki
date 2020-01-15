@@ -1,8 +1,7 @@
 Related Files:
 ```
 1. example companion dialog.js
-2. NPCDialog.js
-3. Companion.js
+2. Companion.js
 ```
 Required Dependencies:
 1. Run Delay by Ronan https://pastebin.com/YVqHYiAi
