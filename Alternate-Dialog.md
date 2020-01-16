@@ -60,6 +60,7 @@ function interact(event)
 
 startingList is the key to the dialog response list stored in the dialog file loaded into the NPC.
 ![](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Usage%201.png)
+![Screenshot from my editor](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Usage%202.png)
 
 # Creating A Custom Dialog
 ## Structure
