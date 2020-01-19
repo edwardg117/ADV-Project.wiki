@@ -1,13 +1,16 @@
 Related Files:
 
-```
-1. NPCDialog.js <- Main File
-2. example companion dialog.js
-3. example standard dialog.js
-```
+1. [NPCDialog.js](https://github.com/edwardg117/ADV-Project/blob/master/EMCA_Scripts/NPCDialog.js) <- Main File
+2. [example companion dialog.js](https://github.com/edwardg117/ADV-Project/blob/master/Dialogs/example%20companion%20dialog.js)
+3. [example standard dialog.js](https://github.com/edwardg117/ADV-Project/blob/master/Dialogs/example%20standard%20dialog.js)
+
 Required Dependencies
 
 1. Run Delay by Ronan [https://pastebin.com/YVqHYiAi](https://pastebin.com/YVqHYiAi)
+
+Optional Dependencies:
+
+1. [Inventory.js](https://github.com/edwardg117/ADV-Project/blob/master/EMCA_Scripts/Inventory.js)
 
 ## About
 Main features:
@@ -20,13 +23,18 @@ Main features:
 - More control over what happens in a conversation
 - Simply call startDialog and pass it the dialog you want to start on
 - Play sound from resourcepack to accompany dialog
+- Dialog stops if player walks away
+
+New in version 0.02
+- startDialog must now be passed event, startDialog(event, npc, player, startingList)
+- functions in dialog scripts are now passed event first. function(event, npc)
+- availability functions now passed event first, function(event, npc)
 
 Planned features:
 - A Fallout style "Ask me about"
 - Pre-made animations / poses to play when option is chosen or halfway through the NPC dialog
-- Build in NPC dialog in sentances rather than all at once
+- Build in NPC dialog in sentences rather than all at once
 - Custom hover text on reponses
-- Way to stop the NPC from restarting the conversation if you click them again
 - End dialog if player walks away but continue from where the left off
 
 ## Installation
@@ -47,18 +55,18 @@ Do this for rundelay.js and the dialog of your choice. In this case I have chose
 Done!
 
 ## Usage
-To start dialog with the NPC, call `startDialog(npc, player, startingList)`
+To start dialog with the NPC, call `startDialog(event, npc, player, startingList)`
 
 Example:
 ```js
 function interact(event)
 {
     // Always start dialog if clicked
-    startDialog(event.npc, event.player, "Start");
+    startDialog(event, event.npc, event.player, "Start");
 }
 ```
 
-startingList is the key to the dialog response list stored in the dialog file loaded into the NPC.
+startingList is the key to the dialog response list stored in the dialog file loaded into the NPC. **(Images haven't been updated to show the inclusion of `event` as the first parameter)**
 ![](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Usage%201.png)
 ![Screenshot from my editor](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Alternate%20Dialog/Usage%202.png)
 
@@ -138,15 +146,15 @@ You can paste the following line into your `diagOptions` as many times as you wa
 ```
 
 ## How to use functions and add your own
-Functions are always passed the NPC the player is in dialog with as npc.
+Functions are always passed the NPC the player is in dialog with as npc and event (so the API can be accessed).
 ```js
 Excerpt from printChoices() with line number:
-145 if(diagOptions[i][4](npc))
+145 if(diagOptions[i][4](event, npc))
 
 Excerpt from continueDialog() with line number:
-100 diagOptions[chosenDiagOption][5](npc); // Run scripts for dialog if any
+100 diagOptions[chosenDiagOption][5](event, npc); // Run scripts for dialog if any
 ```
-This means that functions always have the NPC for use. To get the player:
+This means that functions always have the NPC for use and access to the API. To get the player:
 ```js
 var player = npc.world.getEntity(npc.getStoreddata().get("inDialogWith"));
 ```
@@ -179,7 +187,7 @@ Makes the companion stop waiting and follow the player again
 Translates the direction the player is facing into a cardinal direction (N, S, E, W) and makes the companion walk 3 blocks that way.
 
 ## Adding your own function
-Adding your own function is easy, find an empty spot in your dialog script and declare it. `function yourSuperCoolFunction(npc) {}`. Write your function between the curly braces and add any parameters your new function needs. You can write functions that check certain values and return true or false (Availability Options) or perform actions related to the choice (Run if selected).
+Adding your own function is easy, find an empty spot in your dialog script and declare it. `function yourSuperCoolFunction(event, npc) {}`. Write your function between the curly braces and add any parameters your new function needs. You can write functions that check certain values and return true or false (Availability Options) or perform actions related to the choice (Run if selected). You only have to include event in your function if you want to use it.
 
 ## Using functions
 For every dialog option, there are two functions it stores:
@@ -204,18 +212,34 @@ If we look back to the custom list we made earlier,
 Each option has no functions. I'm going to add an availability option function to Option 1. The function I'm going to use is `scoreboardGreaterThanOrEqual(npc, objective, score)` from the example script.
 
 The availability options for Option 1 are currently: `function(){/*Availability options*/return true;}` Always available.
-To change this I must first add `npc` in-between the braces of `function()`. so: 
+To change this I must first add `event, npc` in-between the braces of `function()`. so: 
 ```js
-function(npc){/*Availability options*/return true;}
+function(event, npc){/*Availability options*/return true;}
 ```
 Now the function can accept npc from the `NPCdialog.js` script. Now `return true` should be replaced with `scoreboardGreaterThanOrEqual(npc, objective, score)`. I'm leaving the Availability options comment in for clarity.
 ```js
-function(npc){/*Availability options*/scoreboardGreaterThanOrEqual(npc, objective, score);}
+function(event, npc){/*Availability options*/scoreboardGreaterThanOrEqual(npc, objective, score);}
 ```
 Now, `npc` is defined and passed to the function but `objective` and `score` are not. We must manually declare what they are ourselves. Objective is the scoreboard objective I want to test against, we'll call it `health`: An already existing objective tied to the player's health.
 
 I want to see if the player has over half health (20 is default Minecraft max health and 0 is dead), so I will test to see if it is `11` or greater. So the function becomes:
 ```js
-function(npc){/*Availability options*/scoreboardGreaterThanOrEqual(npc, "health", 11);}
+function(event, npc){/*Availability options*/scoreboardGreaterThanOrEqual(npc, "health", 11);}
 ```
 Done! Option 1 will now only appear if the player has more than half health (more than 5 full hearts).
+
+## Using Inventory.js with dialog
+This is the reason dialogs now accept event an a parameter. The API is needed to parse NBT data for items. This may change in the future as the Inventory.js script evolves.
+To display an NPC's dialog, write a function that calls `showinventory(event, player)` or copy paste the one below.
+Dialog Option:
+```js
+["I think we should trade items", "I agree!", "gold", "dialog.companion.kaoz.iagree", function(){/*Availability options*/return true;}, function(event, npc){/*Run if option is selected*/openInventory(event, npc);}, ""],
+```
+Function:
+```js
+function openInventory(event, npc)
+{
+    var player = npc.world.getEntity(npc.getStoreddata().get("inDialogWith"));
+    showInventory(event, player);
+}
+```
