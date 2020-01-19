@@ -49,3 +49,5 @@ To show the NPC's inventory to the player, call `showInventory(event, player)`
 1. event - The event where you called this, the API is needed and this is the only way I know how to find it.
 2. player - The player to show the inventory to.
 
+![Script tab](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Inventory/Usage%201.png)
+![Opened inventory](https://github.com/edwardg117/ADV-Project/blob/master/Wiki%20Photos/Inventory/Usage%202.png)
