@@ -103,4 +103,4 @@ Every 5th level (5,10,15,20...):
 * Health Regen increased by 1 (Combat regen is not affected)
 
 ## Configuration
-Currently the only thing that can be configured is the dialog options with the NPC. To change those see: [Haven't made page yet]
+Currently the only thing that can be configured is the dialog options with the NPC. To change those see: [Creating a Custom Dialog](https://github.com/edwardg117/ADV-Project/wiki/Alternate-Dialog#creating-a-custom-dialog)and [Using inventory.js with dialog](https://github.com/edwardg117/ADV-Project/wiki/Alternate-Dialog#using-inventoryjs-with-dialog)
