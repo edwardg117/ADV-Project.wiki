@@ -34,9 +34,9 @@ Planned
     1. Start/End        (Location/arrival)
     2. Nav              (Between start and end nodes)
     3. Greater Nav      (Between two cities)
-    4. City Entry/Exit  (Marks arrivial/departure from a city)
-    5. Decision Node    (Also could be called "itersection node", directs the NPC down the correct road and corrects the path if the NPC went the wrong way)
-- More intuative method for learning neighbours (who is next in line and previous if backtracking enabled)
+    4. City Entry/Exit  (Marks arrival/departure from a city)
+    5. Decision Node    (Also could be called "intersection node", directs the NPC down the correct road and corrects the path if the NPC went the wrong way)
+- More intuitive method for learning neighbours (who is next in line and previous if backtracking enabled)
 - Where it is, ie. in a City or between two Cities
 - Ensure that the block can only be destroyed by a player in creative mode and no other means
 # Installation
@@ -44,10 +44,47 @@ Planned
 1. In the minecraft game directory, find the config folder. Inside that folder, create a new folder called `CNPCsRoads`
 2. Put Mod Informed Search.py into this folder
 ## In a Scripted Block
-
+### Step 1
+Install Roads.js in **it's own tab**. [How to do that.](https://github.com/edwardg117/ADV-Project/wiki/How-to-use-scripting-GUI)
+### Step 2
+Paste the following into the tab:
+```js
+var type = 0 // Type of Node
+var name = "TestNode" // Name of Node
+var city = "" // Name of City/City ID
+var neighbours = [] // String names of neighbouring Nodes (what nodes can you go to from here)
+```
+1. type: an integer, currently only type 0 exists
+2. name: A unique string, no other node can have this name
+3. city: The town/city this node resides in, doesn't actually do anything atm so leave it blank. In future it will be used to determine if the NPC needs to leave the city.
+4. neighbours: array of strings, should include all nodes that can be traveled to from this one. ie ["Node 1", "Bakery", "Inn"]
 ## In an NPC
+### Step 1
+Install RoadsNPC.js into **any tab**.
+### Step 2
+Paste the following into the tab:
+```js
+var navSpeed = 2 // How fast the NPC should walk range(1-5)
+var home = ""
+var city = ""
+```
+1. navSpeed: How fast you want the npc to walk between nodes, will be removed in a later update as method to start navigation now accepts a speed rather than using this
+2. home: Make this a node, ie "Node 1", "bakery" or "Some House".
+3. city: Same as with a scripted block, doesn't do anything yet.
 
 # Usage
 ## Creating a Node
+Place a scripted block above ground like so
 
+See installation in a scripted block for what to paste and what they mean.
+
+
+Closing the GUI will automatically register the node in the Node Registry for that world.
 ## Mapping paths
+In order for the NPCs to use the roads, the paths must be mapped. In Pre-Installation tasks we made `config/CNPCsRoads`, go into that folder and run Mod Informed Search.py. You will be prompted to write the world name, **it is case sensitive**.
+
+Once done, enter `r` to read Node Registry.json for that world (I don't know what causes it and can never replicate it but the terminal window might close. Just open it and try again and it should work)
+
+Now you can map nodes with `m` or list nodes with `l`. If you are happy that nodes were read in correctly, enter `m`. The script will map paths between all nodes and print it's progress. It shouldn't take too long, most I've mapped is 188 at once and it was done in under 1 second.
+
+>>>TO BE CONTINUED<<<
