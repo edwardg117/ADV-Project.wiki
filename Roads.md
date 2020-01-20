@@ -87,4 +87,17 @@ Once done, enter `r` to read Node Registry.json for that world (I don't know wha
 
 Now you can map nodes with `m` or list nodes with `l`. If you are happy that nodes were read in correctly, enter `m`. The script will map paths between all nodes and print it's progress. It shouldn't take too long, most I've mapped is 188 at once and it was done in under 1 second.
 
->>>TO BE CONTINUED<<<
+Mapping paths has to be done every time you add, move or delete a node.
+## Deleting a node
+To remove a node, simply break the scripted block like you would any other block. It will automatically remove itself from the node registry.
+
+## Making an NPC use the roads
+Run `initializeRoadsNPC(event)` at least once, don't leave it in the init function to run every time the NPC is loaded.
+
+To make the NPC travel to a particular node call the following function from RoadsNPC.js
+```js
+trekTo(npc, destination, speed)
+```
+1. npc: The NPC itself that you want to navigate.
+2. destination: A string name of the node you want the NPC to travel to.
+3. speed: An int between 1 and 5, it's how fast you want the NPC to walk, 1 is slow walk, 2 is about the speed of a walking player, 3 is fast and 5 is Mach 10.
