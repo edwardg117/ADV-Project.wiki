@@ -1,3 +1,4 @@
+Page last updated for version 0.02, I'll fill in what's new in 0.03 when I get the chance
 Related Files:
 
 1. [NPCDialog.js](https://github.com/edwardg117/ADV-Project/blob/master/EMCA_Scripts/NPCDialog.js) <- Main File
